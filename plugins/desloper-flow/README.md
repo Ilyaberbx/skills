@@ -1,51 +1,67 @@
 # desloper-flow
 
-A stateful, autonomous **nightly orchestrator** for any git repo. It runs while you sleep, keeps the codebase clean and safe, and hands you a single PR to merge in the morning.
+A repo janitor that works the night shift. While you sleep it reads what changed, cleans up the mess, closes security holes, and leaves one PR on your desk for the morning.
 
 ```
 /plugin marketplace add Ilyaberbx/skills
 /plugin install desloper-flow@skills
 ```
 
-## What it does
+## How a night goes
 
-Each run, desloper:
+```
+   you're asleep
+        |
+   (1) wake up, check the repo ----> nothing new, or a PR is already open?
+        |                                       |
+        | there's work to do                    '--> shrug, go back to sleep
+        v
+   (2) look around    read the diff from three angles:
+        |             messy code, slow code, unsafe code
+        v
+   (3) make a plan    rank by how bad it is, cut it into small testable pieces
+        |
+        v
+   (4) do the work    one piece per worktree, test first, never break main
+        |
+        v
+   (5) check it       run your verify command. still red? bin the work, ship nothing
+        |
+        v
+   one PR, waiting for you in the morning
+        |
+        v
+   you merge  ----> tomorrow night it picks up right where it left off
+```
 
-1. **Preflight** — guards bail cheaply: a PR already open, or nothing new since the last run, and it exits.
-2. **Explore** — three parallel subagents sweep the changed scope through bundled lenses: codebase consistency / duplication, performance, and security.
-3. **Plan** — merges the reports into a severity-ranked PRD and splits the work into vertical, TDD-able slices. Fixes critical/high/medium; defers low.
-4. **Execute** — one executor per slice in its own git worktree. Behavioral & security slices go red→green→refactor; pure refactors run under the existing green suite.
-5. **Verify** — runs your `verifyCommands` as a hard gate. Optional, non-fatal browser checks for UI slices. Fails closed — never ships red.
-6. **Open PR** — one PR, caveman-style body, with a watermark so the next run only sees what's new.
+It runs the show and farms the actual digging and fixing out to smaller helper agents. It only rolls up its own sleeves when a helper gets stuck.
 
-It **orchestrates** — it spawns subagents and only does fix work itself as a backstop.
+## It brings its own brain
 
-## Self-contained
+The look-around, plan, and fix steps lean on four checklists bundled right here in [`skills/desloper-flow/references/`](skills/desloper-flow/references), so nothing else needs to be installed. If you already have something sharper on hand (a real code-review, security-review, or TDD skill), desloper reaches for that instead and treats the bundled checklist as the floor.
 
-The explore/plan/execute phases use bundled reference lenses in [`skills/desloper-flow/references/`](skills/desloper-flow/references) — no other skills required. If you *do* have richer equivalents installed (a code-review, security-review, or TDD skill), desloper prefers them and treats the bundled lens as the floor.
+## Point it at your repo
 
-## Configure
+The repo-specific knobs live in `.desloper/config.json` at the target repo's root. Run it once and it writes the file for you, guessing good defaults from your lockfiles and branches. Full schema: [config.md](skills/desloper-flow/config.md).
 
-Repo-specific settings live in `.desloper/config.json` at the target repo root (auto-detected and written on the first run). Full schema and auto-detection rules: **[config.md](skills/desloper-flow/config.md)**.
+The knobs: `baseBranch`, `workBranch`, `verifyCommands` (the gate that has to go green), `rulesDirs`, `neverTouch`, how many slices it's allowed per night, and whether to bother with browser checks.
 
-Key fields: `baseBranch`, `workBranch`, `verifyCommands` (the hard gate), `rulesDirs`, `neverTouch`, slice caps, `uiVerify`.
+## What it leaves behind
 
-## State
+Two small files ride along in the PR (they are not gitignored):
 
-desloper commits two small files into the PR (not gitignored):
+- `.desloper/state.json` keeps the watermark, so the next run only looks at what's new. It only lands on your base branch once you merge.
+- `.desloper/runs/<date>/` holds that night's plan and notes, in case you want to see its reasoning. It keeps the last three.
 
-- `.desloper/state.json` — the watermark (`lastDeslopedCommit`, `lastRunAt`, `lastPr`). Advances onto your base branch only when you merge.
-- `.desloper/runs/<date>/` — that run's PRD + slice plans, kept for review (last 3 runs retained).
+## Run it every night
 
-## Run nightly
+Wire `/desloper-flow` to a cron or `/schedule` routine. See [cron.md](skills/desloper-flow/cron.md).
 
-Wire `/desloper-flow` to a cron or `/schedule` routine — see **[cron.md](skills/desloper-flow/cron.md)**.
+## What it needs
 
-## Prerequisites
-
-- Git push auth + PR creation (`gh` authenticated, or equivalent).
-- A runnable, green `verifyCommands`.
-- Browser optional (UI checks skip gracefully).
+- Git push access plus a way to open PRs (`gh` logged in, or similar).
+- A verify command that runs and goes green when the code is healthy.
+- A browser, optionally. UI checks step aside when there isn't one.
 
 ## License
 

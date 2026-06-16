@@ -1,14 +1,45 @@
 # skills
 
-Reusable [Claude Code](https://claude.com/claude-code) skills, packaged as an installable **plugin marketplace**. Add the marketplace once, then install any skill from it.
+Small, reusable [Claude Code](https://claude.com/claude-code) skills, bundled as a plugin marketplace you can install in one line. Add it once, then pull in whatever you need.
 
-## What's inside
+## What's in here
 
-| Skill | What it does |
+| Skill | What it's for |
 | --- | --- |
-| [`desloper-flow`](plugins/desloper-flow) | Stateful nightly orchestrator — sweeps changes, finds duplication + perf + security gaps, fixes them via TDD in isolated worktrees, verifies, and opens one PR for you to merge in the morning. |
+| [`desloper-flow`](plugins/desloper-flow) | A repo janitor that works the night shift. It reads what changed, hunts for duplication, slow code, and security holes, fixes them with tests, and leaves a single PR on your desk for the morning. |
 
-*More skills coming — the repo is structured to grow.*
+More on the way. The repo is laid out so adding the next one is easy.
+
+## The night shift, step by step
+
+desloper-flow runs once a night and walks the same path every time:
+
+```
+   you're asleep
+        |
+   (1) wake up, check the repo ----> nothing new, or a PR is already open?
+        |                                       |
+        | there's work to do                    '--> shrug, go back to sleep
+        v
+   (2) look around    read the diff from three angles:
+        |             messy code, slow code, unsafe code
+        v
+   (3) make a plan    rank by how bad it is, cut it into small testable pieces
+        |
+        v
+   (4) do the work    one piece at a time, write the test first, never break main
+        |
+        v
+   (5) check it       run your verify command. still red? bin the work, ship nothing
+        |
+        v
+   one PR, waiting for you in the morning
+        |
+        v
+   you merge  ----> tomorrow night it picks up right where it left off
+```
+
+If something smells wrong it backs out early and quietly. It would rather do nothing than hand you a broken branch.
 
 ## Install
 
@@ -19,43 +50,43 @@ In any Claude Code session:
 /plugin install desloper-flow@skills
 ```
 
-- The first command registers this repo as a marketplace named `skills`.
-- The second installs the `desloper-flow` plugin from it.
+The first line registers this repo as a marketplace called `skills`. The second installs the skill. Prefer clicking? Run `/plugin`, open **Browse marketplaces > skills**, and install from there.
 
-Prefer a menu? Run `/plugin`, pick **Browse marketplaces → skills**, and install from there.
+Working from a local clone instead of GitHub? Point it at the folder:
 
-> You can also point at a local checkout instead of GitHub:
-> `/plugin marketplace add /path/to/skills`
+```
+/plugin marketplace add /path/to/skills
+```
 
-## Configure (desloper-flow)
+## Set up desloper-flow
 
-desloper-flow is repo-agnostic. Drop a `.desloper/config.json` at the root of the repo you want it to maintain — or let it auto-detect sane defaults on the first run and write the file for you to tune.
+It works on any repo. Drop a `.desloper/config.json` at the root of the repo you want it to look after, or just run it once and let it write sensible defaults for you to tweak later.
 
-See **[config.md](plugins/desloper-flow/skills/desloper-flow/config.md)** for the full schema and auto-detection rules. The one field always worth checking is `verifyCommands` — it's the hard gate that decides whether a PR opens.
+The full schema lives in [config.md](plugins/desloper-flow/skills/desloper-flow/config.md). The one setting worth a second look is `verifyCommands`, the check that has to pass green before any PR goes out.
 
 ## Run it
 
-- **Manually:** `/desloper-flow` in a session on the target repo.
-- **Nightly:** wire it to a cron / `/schedule` routine — see **[cron.md](plugins/desloper-flow/skills/desloper-flow/cron.md)**.
+- By hand: `/desloper-flow` in a session on the target repo.
+- Every night: hook it to a cron or `/schedule` routine. See [cron.md](plugins/desloper-flow/skills/desloper-flow/cron.md).
 
-## Prerequisites (desloper-flow)
+## Before you wire it to a cron
 
-- Git push auth on the target repo and a way to open PRs (`gh` authenticated, or equivalent).
-- A green verify command (`config.verifyCommands`) the environment can run.
-- A browser is optional — UI checks downgrade gracefully when one isn't reachable.
+- Git push access on the repo, plus a way to open PRs (`gh` logged in, or similar).
+- A verify command the machine can actually run, that passes when the code is good.
+- A browser is nice but optional. UI checks skip themselves when there isn't one.
 
-## Updating & uninstalling
+## Update or remove
 
 ```
-/plugin marketplace update skills     # pull the latest skills
+/plugin marketplace update skills      # grab the latest
 /plugin uninstall desloper-flow@skills
 /plugin marketplace remove skills
 ```
 
-## Contributing a new skill
+## Add your own skill
 
-1. Add `plugins/<your-skill>/` following the [Claude Code plugin layout](https://docs.claude.com/en/docs/claude-code/plugins) — a `.claude-plugin/plugin.json` plus `skills/<your-skill>/SKILL.md`.
-2. Add an entry to [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) pointing at `./plugins/<your-skill>`.
+1. Make a `plugins/<your-skill>/` folder with a `.claude-plugin/plugin.json` and a `skills/<your-skill>/SKILL.md`, the standard [plugin layout](https://docs.claude.com/en/docs/claude-code/plugins).
+2. Add one entry to [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) pointing at it.
 3. Open a PR.
 
 ## License
