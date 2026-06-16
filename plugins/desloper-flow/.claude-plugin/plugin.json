@@ -1,0 +1,20 @@
+{
+  "name": "desloper-flow",
+  "description": "Stateful nightly orchestrator. Sweeps codebase changes, finds duplication + perf + security gaps, plans fixes, executes via TDD in isolated git worktrees, verifies, and opens one PR. Trigger-agnostic — run it on a server-side cron. Repo-agnostic via a small .desloper/config.json.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ilyaberbx",
+    "url": "https://github.com/Ilyaberbx"
+  },
+  "homepage": "https://github.com/Ilyaberbx/skills/tree/main/plugins/desloper-flow",
+  "license": "MIT",
+  "keywords": [
+    "refactor",
+    "security",
+    "optimization",
+    "cron",
+    "autonomous",
+    "tdd",
+    "code-quality"
+  ]
+}

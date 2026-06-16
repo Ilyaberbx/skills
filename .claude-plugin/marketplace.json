@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "skills",
+  "description": "Reusable Claude Code skills by Ilyaberbx.",
+  "owner": {
+    "name": "Ilyaberbx",
+    "url": "https://github.com/Ilyaberbx"
+  },
+  "plugins": [
+    {
+      "name": "desloper-flow",
+      "source": "./plugins/desloper-flow",
+      "category": "productivity",
+      "homepage": "https://github.com/Ilyaberbx/skills/tree/main/plugins/desloper-flow"
+    }
+  ]
+}
