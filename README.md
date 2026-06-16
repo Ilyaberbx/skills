@@ -6,13 +6,13 @@ Small, reusable [Claude Code](https://claude.com/claude-code) skills, bundled as
 
 | Skill | What it's for |
 | --- | --- |
-| [`desloper-flow`](plugins/desloper-flow) | A repo janitor that works the night shift. It reads what changed, hunts for duplication, slow code, and security holes, fixes them with tests, and leaves a single PR on your desk for the morning. |
+| [`desloper-loop`](plugins/desloper-loop) | A repo janitor that works the night shift. It reads what changed, hunts for duplication, slow code, and security holes, fixes them with tests, and leaves a single PR on your desk for the morning. |
 
 More on the way. The repo is laid out so adding the next one is easy.
 
 ## The night shift, step by step
 
-desloper-flow runs once a night and walks the same path every time:
+desloper-loop runs once a night and walks the same path every time:
 
 ```
    you're asleep
@@ -47,7 +47,7 @@ In any Claude Code session:
 
 ```
 /plugin marketplace add Ilyaberbx/skills
-/plugin install desloper-flow@skills
+/plugin install desloper-loop@skills
 ```
 
 The first line registers this repo as a marketplace called `skills`. The second installs the skill. Prefer clicking? Run `/plugin`, open **Browse marketplaces > skills**, and install from there.
@@ -58,16 +58,16 @@ Working from a local clone instead of GitHub? Point it at the folder:
 /plugin marketplace add /path/to/skills
 ```
 
-## Set up desloper-flow
+## Set up desloper-loop
 
 It works on any repo. Drop a `.desloper/config.json` at the root of the repo you want it to look after, or just run it once and let it write sensible defaults for you to tweak later.
 
-The full schema lives in [config.md](plugins/desloper-flow/skills/desloper-flow/config.md). The one setting worth a second look is `verifyCommands`, the check that has to pass green before any PR goes out.
+The full schema lives in [config.md](plugins/desloper-loop/skills/desloper-loop/config.md). The one setting worth a second look is `verifyCommands`, the check that has to pass green before any PR goes out.
 
 ## Run it
 
-- By hand: `/desloper-flow` in a session on the target repo.
-- Every night: hook it to a cron or `/schedule` routine. See [cron.md](plugins/desloper-flow/skills/desloper-flow/cron.md).
+- By hand: `/desloper-loop` in a session on the target repo.
+- Every night: hook it to a cron or `/schedule` routine. See [cron.md](plugins/desloper-loop/skills/desloper-loop/cron.md).
 
 ## Before you wire it to a cron
 
@@ -79,7 +79,7 @@ The full schema lives in [config.md](plugins/desloper-flow/skills/desloper-flow/
 
 ```
 /plugin marketplace update skills      # grab the latest
-/plugin uninstall desloper-flow@skills
+/plugin uninstall desloper-loop@skills
 /plugin marketplace remove skills
 ```
 

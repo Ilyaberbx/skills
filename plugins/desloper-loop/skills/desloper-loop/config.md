@@ -1,6 +1,6 @@
 # DESLOPER CONFIG
 
-desloper-flow is repo-agnostic. Everything repo-specific lives in **`.desloper/config.json`** at the root of the target repo. This file is COMMITTED (it rides in the PR like `state.json`).
+desloper-loop is repo-agnostic. Everything repo-specific lives in **`.desloper/config.json`** at the root of the target repo. This file is COMMITTED (it rides in the PR like `state.json`).
 
 ## Schema
 

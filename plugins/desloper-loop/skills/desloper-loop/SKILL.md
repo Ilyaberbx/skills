@@ -1,6 +1,6 @@
 ---
-name: desloper-flow
-description: Stateful nightly orchestrator. Sweeps codebase changes, finds duplication + perf + security gaps, plans fixes, executes via TDD in worktrees, verifies, opens one PR. Trigger-agnostic — run server-side on cron. Repo-agnostic via .desloper/config.json. Use when the user invokes /desloper-flow or wants the autonomous nightly refactor/security/optimization loop.
+name: desloper-loop
+description: Stateful nightly orchestrator. Sweeps codebase changes, finds duplication + perf + security gaps, plans fixes, executes via TDD in worktrees, verifies, opens one PR. Trigger-agnostic — run server-side on cron. Repo-agnostic via .desloper/config.json. Use when the user invokes /desloper-loop or wants the autonomous nightly refactor/security/optimization loop.
 ---
 
 # DESLOPER FLOW
@@ -204,4 +204,4 @@ PREFLIGHT GUARDS → PHASE 1 EXPLORE → PHASE 2 PLAN → PHASE 3 EXECUTE → PH
 
 ## TRIGGER
 
-You are trigger-agnostic. Cron / `/schedule` only invokes `/desloper-flow` on a fresh checkout. ALL guards live HERE. See `cron.md` for the nightly schedule setup.
+You are trigger-agnostic. Cron / `/schedule` only invokes `/desloper-loop` on a fresh checkout. ALL guards live HERE. See `cron.md` for the nightly schedule setup.

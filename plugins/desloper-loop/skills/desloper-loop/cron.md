@@ -1,19 +1,19 @@
 # DESLOPER CRON
 
-The skill is trigger-agnostic. This is the trigger. Fire `/desloper-flow` once a night.
+The skill is trigger-agnostic. This is the trigger. Fire `/desloper-loop` once a night.
 
 ## Schedule (DST-aware, preferred)
 
 Use a `/schedule` cloud agent (routine):
 
-- prompt: `/desloper-flow`
+- prompt: `/desloper-loop`
 - cron: `0 6 * * *`
 - timezone: your local IANA zone (e.g. `Europe/Paris`) ← tracks DST automatically, always true 06:00 local
 
 ```
 /schedule create
   name: desloper-nightly
-  prompt: /desloper-flow
+  prompt: /desloper-loop
   cron: 0 6 * * *
   tz: Europe/Paris
 ```
@@ -29,7 +29,7 @@ Pick whatever offset matches your zone; the skill does not care what time it run
 
 ## What the trigger does
 
-Nothing but invoke `/desloper-flow` on a fresh checkout. NO guard logic here — all guards (branch-exists, watermark-equal, cold-vs-incremental) live in the skill. The trigger stays dumb.
+Nothing but invoke `/desloper-loop` on a fresh checkout. NO guard logic here — all guards (branch-exists, watermark-equal, cold-vs-incremental) live in the skill. The trigger stays dumb.
 
 ## Server prereqs
 

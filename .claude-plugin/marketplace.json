@@ -8,10 +8,10 @@
   },
   "plugins": [
     {
-      "name": "desloper-flow",
-      "source": "./plugins/desloper-flow",
+      "name": "desloper-loop",
+      "source": "./plugins/desloper-loop",
       "category": "productivity",
-      "homepage": "https://github.com/Ilyaberbx/skills/tree/main/plugins/desloper-flow"
+      "homepage": "https://github.com/Ilyaberbx/skills/tree/main/plugins/desloper-loop"
     }
   ]
 }
